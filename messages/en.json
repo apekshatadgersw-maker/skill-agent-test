@@ -1,0 +1,11 @@
+{
+    "home": {
+        "title": "Welcome",
+        "buy": "Buy now",
+        "cart": "Your cart is empty"
+    },
+    "login": {
+        "button": "Sign in",
+        "error": "Wrong password"
+    }
+}

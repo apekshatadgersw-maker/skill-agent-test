@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Japanese Translation Fixer</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="max-w-3xl mx-auto p-6 space-y-4">
+
+  <h1 class="text-2xl font-bold">Japanese Translation Fixer</h1>
+
+  <p>en.json</p>
+  <textarea id="en" rows="8" class="w-full border p-2 font-mono"></textarea>
+
+  <p>ja.json</p>
+  <textarea id="ja" rows="8" class="w-full border p-2 font-mono"></textarea>
+
+  <button onclick="fix()" class="bg-blue-600 text-white px-4 py-2 rounded">Fix with AI</button>
+
+  <h2 class="font-bold">What the agent do</h2>
+  <pre id="steps"></pre>
+
+  <h2 class="font-bold">Fixed ja.json</h2>
+  <pre id="result"></pre>
+
+  <script>
+    async function fix() {
+      const steps = document.getElementById("steps");
+      const result = document.getElementById("result");
+      steps.textContent = "The agent is working...";
+      result.textContent = "";
+
+      // Send both files to the server
+      const response = await fetch("/fix", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          en_json: document.getElementById("en").value,
+          ja_json: document.getElementById("ja").value,
+        }),
+      });
+
+      if (!response.ok) {
+        steps.textContent = "Something went wrong. Check the terminal for the error.";
+        return;
+      }
+
+      // Show the answer
+      const data = await response.json();
+      steps.textContent = data.steps
+        .map((s) => s.tool + " " + (s.args.command || s.args.path || s.args.name || ""))
+        .join("\n") + "\n\n" + data.message;
+      result.textContent = data.fixed_ja;
+    }
+  </script>
+</body>
+</html>
