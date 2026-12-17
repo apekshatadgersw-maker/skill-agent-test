@@ -14,8 +14,8 @@ I built it from scratch, with no agent framework, to learn how coding agents lik
 
 ## ✨ What it does
 
-You paste `en.json` and `ja.json`. Click **Fix with AI**. The agent:
-
+You paste `en.json` and `ja.json`. Click **Fix with AI**. 
+The agent:
 1. Picks the right skill for the task
 2. Runs a checker script and finds the missing keys
 3. Writes natural Japanese translations into `ja.json`
